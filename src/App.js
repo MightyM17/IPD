@@ -55,21 +55,9 @@ function App() {
                                 <Link path='user' element={<Component.UserPage />} />
                                 <Link path='reset' element={<Component.ResetPass />} />
                             </Link>
-                            <Link exact path='dash'
-                                element={
-                                    <Component.ProtectedRouting>
-                                        <Component.DashboardLayout />
-                                    </Component.ProtectedRouting>
-                                }
-                            >
-                                <Link index element={<Component.Dashboard />} />
-                                <Link path='vote' element={<Component.Vote />} />
-                                <Link path='guidelines' element={<Component.Guidelines />} />
-                                <Link path='candidate/:id' element={<Component.Candidate />} />
-                                <Link path='vote-candidate/:id' element={<Component.VoteCandidate />} />
-                                <Link path='confirm-candidate-voted/:id' element={<Component.VotedPage />} />
 
-                            </Link>
+                            <Link exact path="collect-data" element={<Component.DataCollection onPage={onPage} setOnPage={setOnPage} />} />
+                            <Link exact path="other-locations" element={<Component.ShowMap onPage={onPage} setOnPage={setOnPage} />} />
                         </Routes>
                         <Component.GoToTop notTop={notTop.toTopButton} />
                         <Component.Footer onPage={onPage} setOnPage={setOnPage} />

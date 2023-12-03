@@ -36,7 +36,7 @@ const Header = (props) => {
 
 	return (
 		<>
-			<header className={props.notTop ? 'notTop' : ''} data-head="top">
+			<header className={(props.notTop ? 'notTop' : '') + (props.onPage === 5 ? 'header__dark' : '')} data-head="top">
 				<div className="logo" style={props.notTop ? { minWidth: '6%', maxWidth: '19rem' } : {}}>
 					<Link to={`${user ? 'dash' : ''}`}>
 						<img src={logo} alt="Application" title='Application' style={props.notTop ? { width: '90%' } : {}} />
@@ -158,7 +158,7 @@ const Header = (props) => {
 				</div>
 			</header>
 
-			<div className="header-spacing"></div>
+			{/* <div className="header-spacing"></div> */}
 		</>
 	)
 }
