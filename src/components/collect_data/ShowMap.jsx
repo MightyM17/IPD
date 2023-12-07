@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 
 import MapComponent from './MapComponent';
+import { faBowlFood, faCutlery, faLocation, faMapPin, faPhone } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const ShowMap = (props) => {
     const [placesData, setPlacesData] = useState([])
@@ -50,7 +52,7 @@ const ShowMap = (props) => {
         };
 
         fetchData();
-    }, []); // Run once on component mount
+    }, []);
 
     return (
         <div className='map__data-wrapper mt-16 py-6 flex flex-wrap'>
@@ -61,10 +63,10 @@ const ShowMap = (props) => {
                 {
                     placesData?.places?.map((place, idx) =>
                         <div key={idx} className="w-full text-white p-2 my-1 border-2">
-                            <p className='text-2xl'>{place.displayName.text}</p>
-                            <p>{place.addressComponents[0].longText + ", " + place.addressComponents[1].longText + ", " + place.addressComponents[2].longText}</p>
-                            <p>{place.primaryTypeDisplayName.text}</p>
-                            <a href={`tel: ${+place.nationalPhoneNumber}`}>{place.nationalPhoneNumber}</a>
+                            <p className='text-2xl'>{place.displayName.text ? place.displayName.text : ""}</p>
+                            <p><FontAwesomeIcon icon={faMapPin} /> {place.addressComponents[0].longText + ", " + place.addressComponents[1].longText}</p>
+                            <p><FontAwesomeIcon icon={faCutlery} /> {place.primaryTypeDisplayName.text ? place.primaryTypeDisplayName.text : ''}</p>
+                            <a href={`tel: ${+place.nationalPhoneNumber}`}><FontAwesomeIcon icon={faPhone} /> {place.nationalPhoneNumber ? place.nationalPhoneNumber : "N/A"}</a>
                         </div>
                     )
                 }

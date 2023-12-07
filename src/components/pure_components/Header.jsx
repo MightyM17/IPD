@@ -38,10 +38,10 @@ const Header = (props) => {
 		<>
 			<header className={(props.notTop ? 'notTop' : '') + (props.onPage === 5 ? 'header__dark' : '')} data-head="top">
 				<div className="logo" style={props.notTop ? { minWidth: '6%', maxWidth: '19rem' } : {}}>
-					<Link to={`${user ? 'dash' : ''}`}>
+					<Link to=''>
 						<img src={logo} alt="Application" title='Application' style={props.notTop ? { width: '90%' } : {}} />
 					</Link>
-					<Link to={`${user ? 'dash' : ''}`}>
+					<Link to=''>
 						Application
 					</Link>
 				</div>
@@ -49,7 +49,7 @@ const Header = (props) => {
 				<ul className={`navbar${(width < 900 && !navbarActive) ? ' hide' : ''}`}>
 					<li className={`nav-item ${props.onPage === 1 ? 'activePage' : ''}`}>
 						<Link
-							to={`${user ? 'dash' : ''}`}
+							to=''
 							onClick={
 								props.onPage === 1
 									? () => {
@@ -59,9 +59,7 @@ const Header = (props) => {
 									: () => props.setOnPage(1)
 							}
 						>
-							{
-								user ? "Dash" : "Home"
-							}
+							Home
 						</Link>
 					</li>
 					<li className={`nav-item ${props.onPage === 2 ? 'activePage' : ''}`}>
