@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLocationArrow } from '@fortawesome/free-solid-svg-icons'
 
 const ShowData = () => {
-    const [placesData, setPlacesData] = useState()
+    const [placesData, setPlacesData] = useState([])
     const [loading, setLoading] = useState(true)
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -57,11 +57,9 @@ const ShowData = () => {
                     "http://127.0.0.1:8000/api/v1/get-locations/",
                     requestOptions
                 );
-
-                setLoading(false)
-
+                
                 const data = await response.json();
-
+                
                 if (!response.ok) {
                     console.log(data)
                     toast.error(response.message)
@@ -71,6 +69,8 @@ const ShowData = () => {
                 toast.success("Locations fetched")
 
                 setPlacesData(data.data)
+                
+                setLoading(false)
             } catch (error) {
                 toast.error(error.message)
                 console.error('Error fetching data:', error.message);
@@ -104,9 +104,9 @@ const ShowData = () => {
                 <div className='flex flex-wrap w-11/12'>
                     <div className='w-full flex flex-wrap justify-center gap-4 mt-8 mb-14'>
                         {
-                            placesData?.littleCompetitiveAreas.map((area, idx) => {
+                            placesData?.littleCompetitiveAreas?.map((area, idx) => {
                                 const areaName = area.Neighborhood.split(",");
-                                if(!areaName || !area.Latitude || !area.Longitude) return <></>
+                                if (!areaName || !area.Latitude || !area.Longitude) return <></>
 
                                 return (
                                     <div key={idx} className='location-cards flex flex-wrap p-5 rounded-2xl bg-gray-200'>
@@ -134,9 +134,9 @@ const ShowData = () => {
                                             <p className='text-xl'>Top Competitors in the area:</p>
                                             <ul className=''>
                                                 {
-                                                    area?.VenueName.map((venue, index) => {
+                                                    area?.VenueName?.map((venue, index) => {
                                                         const name = Object.keys(venue)[0]
-                                                        if(!name) return <></>
+                                                        if (!name) return <></>
 
                                                         return <li key={index} className='underline ml-5 text-sm text-blue-400 list-disc'><a href={`https://maps.google.com/maps?q=${name},${area.Neighborhood}&hl=en;z=14&amp;output=embed`} target='_blank' rel='norefferer'>{name}</a></li>
                                                     })
@@ -160,7 +160,7 @@ const ShowData = () => {
                         {
                             placesData?.leastCompetitiveAreas.map((area, idx) => {
                                 const areaName = area.Neighborhood.split(",");
-                                if(!areaName) return<></>
+                                if (!areaName) return <></>
 
                                 return (
                                     <div key={idx} className='location-cards flex flex-wrap p-5 rounded-2xl bg-gray-200'>
