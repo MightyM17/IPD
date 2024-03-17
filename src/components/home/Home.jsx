@@ -6,9 +6,9 @@ import { Link } from "react-router-dom";
 
 const Home = (props) => {
 
-    useEffect(() => {
-        props.setOnPage(1)
-    }, [props])
+    // useEffect(() => {
+    //     props.setOnPage(1)
+    // }, [props])
 
     return (
         <>

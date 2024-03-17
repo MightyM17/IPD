@@ -16,4 +16,5 @@ export { default as Contact } from './contact/Contact'
 export { default as FAQ } from './faq/FAQ'
 
 export {default as DataCollection} from './collect_data/DataCollection'
-export {default as ShowMap} from './collect_data/ShowMap'
+// export {default as ShowMap} from './collect_data/ShowMap'
+export {default as ShowData} from './collect_data/ShowData'

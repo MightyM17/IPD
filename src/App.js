@@ -57,7 +57,7 @@ function App() {
                             </Link>
 
                             <Link exact path="collect-data" element={<Component.DataCollection onPage={onPage} setOnPage={setOnPage} />} />
-                            <Link exact path="other-locations" element={<Component.ShowMap onPage={onPage} setOnPage={setOnPage} />} />
+                            <Link exact path="get-location" element={<Component.ShowData onPage={onPage} setOnPage={setOnPage} />} />
                         </Routes>
                         <Component.GoToTop notTop={notTop.toTopButton} />
                         <Component.Footer onPage={onPage} setOnPage={setOnPage} />

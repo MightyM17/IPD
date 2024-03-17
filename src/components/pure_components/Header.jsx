@@ -24,7 +24,6 @@ const Header = (props) => {
 
 	useEffect(() => {
 		setNavbarActive(false)
-		console.log(user)
 	}, [])
 
 	const { width } = useWindowDimensions();
@@ -36,7 +35,7 @@ const Header = (props) => {
 
 	return (
 		<>
-			<header className={(props.notTop ? 'notTop' : '') + (props.onPage === 5 ? 'header__dark' : '')} data-head="top">
+			<header className={(props.notTop ? 'notTop' : '') + (props.onPage === 5 ? ' header__dark' : '')} data-head="top">
 				<div className="logo" style={props.notTop ? { minWidth: '6%', maxWidth: '19rem' } : {}}>
 					<Link to=''>
 						<img src={logo} alt="Application" title='Application' style={props.notTop ? { width: '90%' } : {}} />

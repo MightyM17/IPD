@@ -9,11 +9,14 @@ import store from './store/configureStore';
 
 import { BrowserRouter } from 'react-router-dom';
 
+import ToasterContext from './context/ToasterContext'
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <React.StrictMode>
         <Provider store={store}>
             <BrowserRouter>
+                <ToasterContext />
                 <App />
             </BrowserRouter>
         </Provider>

@@ -4,12 +4,15 @@ import MapComponent from './MapComponent';
 import { faBowlFood, faCutlery, faLocation, faMapPin, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import loadingCube from './../../resources/images/loading_cube.png'
+
 const ShowMap = (props) => {
     const [placesData, setPlacesData] = useState([])
+    const [loading, setLoading] = useState(true)
 
-    useEffect(() => {
-        props.setOnPage(5)
-    }, [props])
+    // useEffect(() => {
+    //     props.setOnPage(5)
+    // }, [props])
 
     const urlParams = new URLSearchParams(window.location.search);
     const textQueryParam = urlParams.get('textQuery');
@@ -54,6 +57,27 @@ const ShowMap = (props) => {
         fetchData();
     }, []);
 
+    const handleLocationClicked = (idx) => {
+        if (placesData?.length === 0) return;
+
+        console.log(placesData[idx])
+    }
+
+    if (loading) {
+        return (
+            <>
+                <div className="dataCollect mt-16">
+                    <div className="data__loading">
+                        <p className='text-5xl text-center text-white'>Fetching insights based on your chosen Business and Location</p>
+                        <div className="loading-cube flex justify-center">
+                            <img className='w-1/2' src={loadingCube} alt="Loading..." />
+                        </div>
+                    </div>
+                </div>
+            </>
+        )
+    }
+
     return (
         <div className='map__data-wrapper mt-16 py-6 flex flex-wrap'>
             <div className="w-3/4">
@@ -62,7 +86,7 @@ const ShowMap = (props) => {
             <div className="w-1/4 overflow-y-scroll h-full gap-2">
                 {
                     placesData?.places?.map((place, idx) =>
-                        <div key={idx} className="w-full text-white p-2 my-1 border-2">
+                        <div key={idx} className="w-full text-white p-2 my-1 border-2" onClick={() => handleLocationClicked(idx)}>
                             <p className='text-2xl'>{place.displayName.text ? place.displayName.text : ""}</p>
                             <p><FontAwesomeIcon icon={faMapPin} /> {place.addressComponents[0].longText + ", " + place.addressComponents[1].longText}</p>
                             <p><FontAwesomeIcon icon={faCutlery} /> {place.primaryTypeDisplayName.text ? place.primaryTypeDisplayName.text : ''}</p>
