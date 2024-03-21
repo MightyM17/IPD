@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 
 import MapComponent from './MapComponent';
-import { faBowlFood, faCutlery, faLocation, faMapPin, faPhone } from '@fortawesome/free-solid-svg-icons';
+import { faCutlery, faMapPin, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import loadingCube from './../../resources/images/loading_cube.png'
@@ -70,7 +70,7 @@ const ShowMap = (props) => {
                     <div className="data__loading">
                         <p className='text-5xl text-center text-white'>Fetching insights based on your chosen Business and Location</p>
                         <div className="loading-cube flex justify-center">
-                            <img className='w-1/2' src={loadingCube} alt="Loading..." />
+                            <img className='w-1/2' title='loading' src={loadingCube} alt="Loading..." />
                         </div>
                     </div>
                 </div>

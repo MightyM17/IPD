@@ -11,28 +11,26 @@ const ShowData = () => {
     const [placesData, setPlacesData] = useState([])
     const [loading, setLoading] = useState(true)
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const typeRestParam = urlParams.get('typeRest');
-    const locationsParam = urlParams.get('locations');
-
     const navigate = useNavigate()
-
+    
     useEffect(() => {
-        // props.setOnPage(5)
+        const urlParams = new URLSearchParams(window.location.search);
+        const typeRestParam = urlParams.get('typeRest');
+        const locationsParam = urlParams.get('locations');
 
-        const checkData = () => {
-            if (!typeRestParam || !locationsParam) {
-                navigate('/collect-data')
-                return;
-            }
+        // const checkData = () => {
+        //     if (!typeRestParam || !locationsParam) {
+        //         navigate('/collect-data')
+        //         return;
+        //     }
 
-            const body = {
-                target_restautant_type: typeRestParam,
-                locations: locationsParam.split(" ")
-            }
+        //     const body = {
+        //         target_restaurant_type: typeRestParam,
+        //         locations: locationsParam.split(" ")
+        //     }
 
-            console.log(body)
-        }
+        //     console.log(body)
+        // }
 
         const fetchData = async () => {
             setLoading(true)
@@ -47,7 +45,7 @@ const ShowData = () => {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    target_restautant_type: typeRestParam,
+                    target_restaurant_type: typeRestParam,
                     locations: locationsParam.split(" ")
                 }),
             };
@@ -59,10 +57,12 @@ const ShowData = () => {
                 );
                 
                 const data = await response.json();
+
+                console.log(data)
                 
                 if (!response.ok) {
-                    console.log(data)
-                    toast.error(response.message)
+                    toast.error(data.message)
+                    navigate('/collect-data')
                     return
                 }
 
@@ -73,12 +73,12 @@ const ShowData = () => {
                 setLoading(false)
             } catch (error) {
                 toast.error(error.message)
-                console.error('Error fetching data:', error.message);
+                navigate('/collect-data')
             }
         };
 
         fetchData();
-    }, []);
+    }, [navigate]);
 
     if (loading) {
         return (
@@ -87,7 +87,7 @@ const ShowData = () => {
                     <div className="data__loading w-full md:w-3/4 lg:w-1/2 pt-36 pb-28">
                         <p className='text-5xl text-center text-white'>Fetching insights based on your chosen Cusine and Location</p>
                         <div className="loading-cube flex justify-center">
-                            <img className='w-1/2' src={loadingCube} alt="Loading..." />
+                            <img className='w-1/2' title='loading' src={loadingCube} alt="Loading..." />
                         </div>
                     </div>
                 </div>
@@ -124,7 +124,7 @@ const ShowData = () => {
                                                 <p>{areaName[1]}</p>
                                             </div>
                                             <div className="w-1/2 flex items-center justify-end">
-                                                <a href={`https://maps.google.com/maps?q=${area.Latitude},${area.Longitude}&hl=en;z=14&amp;output=embed`} target='_blank' rel='norefferer'>
+                                                <a href={`https://maps.google.com/maps?q=${area.Latitude},${area.Longitude}&hl=en;z=14&amp;output=embed`} target='_blank' rel='noreferrer'>
                                                     <FontAwesomeIcon className="text-xl" icon={faLocationArrow} />
                                                 </a>
                                             </div>
@@ -134,11 +134,11 @@ const ShowData = () => {
                                             <p className='text-xl'>Top Competitors in the area:</p>
                                             <ul className=''>
                                                 {
-                                                    area?.VenueName?.map((venue, index) => {
-                                                        const name = Object.keys(venue)[0]
+                                                    area?.venues?.map((venue, index) => {
+                                                        const name = venue.name
                                                         if (!name) return <></>
 
-                                                        return <li key={index} className='underline ml-5 text-sm text-blue-400 list-disc'><a href={`https://maps.google.com/maps?q=${name},${area.Neighborhood}&hl=en;z=14&amp;output=embed`} target='_blank' rel='norefferer'>{name}</a></li>
+                                                        return <li key={index} className='underline ml-5 text-sm text-blue-400 list-disc'><a href={`https://maps.google.com/maps/place?q=${name},${area.Neighborhood}&hl=en;z=14&amp;output=embed`} target='_blank' rel='noreferrer'>{name}</a></li>
                                                     })
                                                 }
                                             </ul>
