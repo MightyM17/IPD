@@ -4,12 +4,189 @@ import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router'
 
 import './../../stylesheets/location.css'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLocationArrow } from '@fortawesome/free-solid-svg-icons'
+import LocationCard from './LocationCard'
 
 const ShowData = () => {
-    const [placesData, setPlacesData] = useState([])
-    const [loading, setLoading] = useState(true)
+    const [placesData, setPlacesData] = useState(
+        {
+            "leastCompetitiveAreas": [
+                {
+                    "Neighborhood": "Sahar, Vile_Parle",
+                    "Latitude": 19.103697657038587,
+                    "Longitude": 72.86192957179921,
+                    "Entropy": 2.464083914678576
+                },
+                {
+                    "Neighborhood": "Kajuwadi, Andheri",
+                    "Latitude": 19.10396000000003,
+                    "Longitude": 72.86694000000006,
+                    "Entropy": 2.461259716028323
+                },
+                {
+                    "Neighborhood": "Poisar, Juhu",
+                    "Latitude": 19.214720000000057,
+                    "Longitude": 72.85200000000003,
+                    "Entropy": 2.458070148276981
+                }
+            ],
+            "littleCompetitiveAreas": [
+                {
+                    "Neighborhood": "Nehru Nagar, Vile_Parle",
+                    "Latitude": 19.103270000000066,
+                    "Longitude": 72.83231000000006,
+                    "Entropy": 2.322685347179518,
+                    "venues": [
+                        {
+                            "name": "The Chocolate Heaven",
+                            "coordinates": {
+                                "latitude": 19.104219376484483,
+                                "longitude": 72.83675861374584
+                            }
+                        },
+                        {
+                            "name": "Prithvi Cafe",
+                            "coordinates": {
+                                "latitude": 19.106153210060764,
+                                "longitude": 72.82586610755753
+                            }
+                        },
+                        {
+                            "name": "The Good Food Co.",
+                            "coordinates": {
+                                "latitude": 19.098453349622396,
+                                "longitude": 72.84576866155109
+                            }
+                        },
+                        {
+                            "name": "The Coffee Bean & Tea Leaf",
+                            "coordinates": {
+                                "latitude": 19.11062745905693,
+                                "longitude": 72.82528211526264
+                            }
+                        },
+                        {
+                            "name": "Silver Beach Cafe",
+                            "coordinates": {
+                                "latitude": 19.113884435435864,
+                                "longitude": 72.8242178258384
+                            }
+                        },
+                        {
+                            "name": "BRU World Cafe",
+                            "coordinates": {
+                                "latitude": 19.09882973907753,
+                                "longitude": 72.82763830491872
+                            }
+                        }
+                    ],
+                    "VenueNameCount": 6
+                },
+                {
+                    "Neighborhood": "D.N. Nagar, Andheri",
+                    "Latitude": 19.125050000000044,
+                    "Longitude": 72.83248000000003,
+                    "Entropy": 2.290045428574283,
+                    "venues": [
+                        {
+                            "name": "Bistro 1 Cafe",
+                            "coordinates": {
+                                "latitude": 19.136656435439225,
+                                "longitude": 72.82913638330596
+                            }
+                        },
+                        {
+                            "name": "Di Bella",
+                            "coordinates": {
+                                "latitude": 19.125454233244547,
+                                "longitude": 72.8223460003714
+                            }
+                        },
+                        {
+                            "name": "Silver Beach Cafe",
+                            "coordinates": {
+                                "latitude": 19.113884435435864,
+                                "longitude": 72.8242178258384
+                            }
+                        },
+                        {
+                            "name": "The Coffee Bean & Tea Leaf",
+                            "coordinates": {
+                                "latitude": 19.11062745905693,
+                                "longitude": 72.82528211526264
+                            }
+                        },
+                        {
+                            "name": "Honey Hut",
+                            "coordinates": {
+                                "latitude": 19.129420709831354,
+                                "longitude": 72.82200347719848
+                            }
+                        },
+                        {
+                            "name": "Quench Cafe",
+                            "coordinates": {
+                                "latitude": 19.12870959792062,
+                                "longitude": 72.81925138459135
+                            }
+                        }
+                    ],
+                    "VenueNameCount": 6
+                },
+                {
+                    "Neighborhood": "Versova, Andheri",
+                    "Latitude": 19.128137552242194,
+                    "Longitude": 72.83149287638581,
+                    "Entropy": 2.30691134392265,
+                    "venues": [
+                        {
+                            "name": "Bistro 1 Cafe",
+                            "coordinates": {
+                                "latitude": 19.136656435439225,
+                                "longitude": 72.82913638330596
+                            }
+                        },
+                        {
+                            "name": "Di Bella",
+                            "coordinates": {
+                                "latitude": 19.125454233244547,
+                                "longitude": 72.8223460003714
+                            }
+                        },
+                        {
+                            "name": "Silver Beach Cafe",
+                            "coordinates": {
+                                "latitude": 19.113884435435864,
+                                "longitude": 72.8242178258384
+                            }
+                        },
+                        {
+                            "name": "Honey Hut",
+                            "coordinates": {
+                                "latitude": 19.129420709831354,
+                                "longitude": 72.82200347719848
+                            }
+                        },
+                        {
+                            "name": "Quench Cafe",
+                            "coordinates": {
+                                "latitude": 19.12870959792062,
+                                "longitude": 72.81925138459135
+                            }
+                        },
+                        {
+                            "name": "The House",
+                            "coordinates": {
+                                "latitude": 19.13101420194339,
+                                "longitude": 72.8139107478365
+                            }
+                        }
+                    ],
+                    "VenueNameCount": 6
+                }
+            ]
+        }
+    )
+    const [loading, setLoading] = useState(false)
 
     const navigate = useNavigate()
     
@@ -17,20 +194,6 @@ const ShowData = () => {
         const urlParams = new URLSearchParams(window.location.search);
         const typeRestParam = urlParams.get('typeRest');
         const locationsParam = urlParams.get('locations');
-
-        // const checkData = () => {
-        //     if (!typeRestParam || !locationsParam) {
-        //         navigate('/collect-data')
-        //         return;
-        //     }
-
-        //     const body = {
-        //         target_restaurant_type: typeRestParam,
-        //         locations: locationsParam.split(" ")
-        //     }
-
-        //     console.log(body)
-        // }
 
         const fetchData = async () => {
             setLoading(true)
@@ -66,7 +229,7 @@ const ShowData = () => {
                     return
                 }
 
-                toast.success("Locations fetched")
+                toast.success(data.message)
 
                 setPlacesData(data.data)
                 
@@ -102,48 +265,13 @@ const ShowData = () => {
             </p>
             <div className='flex flex-wrap justify-center align-center text-gray-600'>
                 <div className='flex flex-wrap w-11/12'>
-                    <div className='w-full flex flex-wrap justify-center gap-4 mt-8 mb-14'>
+                    <div className='w-full flex flex-wrap justify-evenly gap-8 mt-8 mb-14'>
                         {
                             placesData?.littleCompetitiveAreas?.map((area, idx) => {
                                 const areaName = area.Neighborhood.split(",");
                                 if (!areaName || !area.Latitude || !area.Longitude) return <></>
-
                                 return (
-                                    <div key={idx} className='location-cards flex flex-wrap p-5 rounded-2xl bg-gray-200'>
-                                        <div className='w-full'>
-                                            <iframe
-                                                title={area.Neighborhood}
-                                                width="100%"
-                                                height="300"
-                                                src={`https://www.google.com/maps/embed/v1/place?key=${process.env.REACT_APP_GOOGLE_MAPS_API_KEY}&q=${area.Latitude},${area.Longitude}`}
-                                            />
-                                        </div>
-                                        <div className='w-full flex flex-wrap mt-4 tracking-wide font-normal'>
-                                            <div className='w-1/2'>
-                                                <p className='text-2xl'>{areaName[0]}</p>
-                                                <p>{areaName[1]}</p>
-                                            </div>
-                                            <div className="w-1/2 flex items-center justify-end">
-                                                <a href={`https://maps.google.com/maps?q=${area.Latitude},${area.Longitude}&hl=en;z=14&amp;output=embed`} target='_blank' rel='noreferrer'>
-                                                    <FontAwesomeIcon className="text-xl" icon={faLocationArrow} />
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <hr className='w-full bg-gray-300 my-4 h-0.5' />
-                                        <div className='w-full'>
-                                            <p className='text-xl'>Top Competitors in the area:</p>
-                                            <ul className=''>
-                                                {
-                                                    area?.venues?.map((venue, index) => {
-                                                        const name = venue.name
-                                                        if (!name) return <></>
-
-                                                        return <li key={index} className='underline ml-5 text-sm text-blue-400 list-disc'><a href={`https://maps.google.com/maps/place?q=${name},${area.Neighborhood}&hl=en;z=14&amp;output=embed`} target='_blank' rel='noreferrer'>{name}</a></li>
-                                                    })
-                                                }
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <LocationCard key={idx} idx={idx} Neighborhood={area.Neighborhood} Latitude={area.Latitude} Longitude={area.Longitude} areaName={areaName} venues={area.venues} />
                                 )
                             })
                         }

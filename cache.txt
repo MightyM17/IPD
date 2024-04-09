@@ -1,0 +1,153 @@
+{
+    "leastCompetitiveAreas": [
+        {
+            "Neighborhood": "Malvani, Malad",
+            "Latitude": 19.18621517489129,
+            "Longitude": 72.82057607262276,
+            "Entropy": 2.5421406872837786
+        },
+        {
+            "Neighborhood": "D.N. Nagar, Andheri",
+            "Latitude": 19.125050000000044,
+            "Longitude": 72.83248000000003,
+            "Entropy": 2.4802083384285103
+        },
+        {
+            "Neighborhood": "Versova, Andheri",
+            "Latitude": 19.128137552242194,
+            "Longitude": 72.83149287638581,
+            "Entropy": 2.4523266198382814
+        }
+    ],
+    "littleCompetitiveAreas": [
+        {
+            "Neighborhood": "Sunder Nagar, Malad",
+            "Latitude": 19.17694998866736,
+            "Longitude": 72.8419132767343,
+            "Entropy": 2.449513714381211,
+            "VenueName": [
+                {
+                    "Hangout": [
+                        19.176828244661436,
+                        72.8376817703247
+                    ]
+                },
+                {
+                    "Mad Over Donuts": [
+                        19.18474868986195,
+                        72.83412572534813
+                    ]
+                },
+                {
+                    "MadOverDonuts": [
+                        19.17390200286714,
+                        72.8601847855188
+                    ]
+                },
+                {
+                    "Krispy Kreme": [
+                        19.174017434045346,
+                        72.86045269915425
+                    ]
+                },
+                {
+                    "Sai Sweets": [
+                        19.165320913180338,
+                        72.85042574722654
+                    ]
+                },
+                {
+                    "Shahi Durbar": [
+                        19.17460512379687,
+                        72.85944909452245
+                    ]
+                }
+            ],
+            "VenueNameCount": 6
+        },
+        {
+            "Neighborhood": "Oshiwara, Goregaon",
+            "Latitude": 19.150580000000048,
+            "Longitude": 72.83083000000005,
+            "Entropy": 2.424194812104807,
+            "VenueName": [
+                {
+                    "LSD - Love Sugar Dough": [
+                        19.151545718170564,
+                        72.8323413083219
+                    ]
+                },
+                {
+                    "The Boston Cupcakery": [
+                        19.146713684316857,
+                        72.82826445866107
+                    ]
+                },
+                {
+                    "Theobroma": [
+                        19.14555704717871,
+                        72.82317134507828
+                    ]
+                },
+                {
+                    "Mad Over Donuts": [
+                        19.14264386893489,
+                        72.82476738600698
+                    ]
+                },
+                {
+                    "Love and Cheesecake": [
+                        19.145513011269543,
+                        72.82334822223399
+                    ]
+                },
+                {
+                    "Cad B": [
+                        19.145429000516284,
+                        72.8236191233513
+                    ]
+                }
+            ],
+            "VenueNameCount": 6
+        },
+        {
+            "Neighborhood": "Shimpoli, Borivali",
+            "Latitude": 19.22372883799949,
+            "Longitude": 72.8511454009135,
+            "Entropy": 2.385852685308782,
+            "VenueName": [
+                {
+                    "Natural's": [
+                        19.20992498008812,
+                        72.83988846875732
+                    ]
+                },
+                {
+                    "Mad Over Donuts (MOD)": [
+                        19.21380623155089,
+                        72.84060007157454
+                    ]
+                },
+                {
+                    "Tewari Bros.": [
+                        19.239919,
+                        72.846616
+                    ]
+                },
+                {
+                    "Havmor": [
+                        19.220232629665787,
+                        72.84086239333698
+                    ]
+                },
+                {
+                    "The Belgian Waffle Co.": [
+                        19.233921,
+                        72.853599
+                    ]
+                }
+            ],
+            "VenueNameCount": 5
+        }
+    ]
+}
