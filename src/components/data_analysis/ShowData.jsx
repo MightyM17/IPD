@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import loadingCube from './../../resources/images/loading_cube.png'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router'
 
 import './../../stylesheets/location.css'
 import LocationCard from './LocationCard'
+import Loading from '../pure_components/Loading'
 
 const ShowData = () => {
-    const [placesData, setPlacesData] = useState(
+    const [placesData, setPlacesData] = useState(null)
+    // testing data
+    /*
         {
             "leastCompetitiveAreas": [
                 {
@@ -185,22 +187,28 @@ const ShowData = () => {
                 }
             ]
         }
-    )
-    const [loading, setLoading] = useState(false)
+    */
+    const [loading, setLoading] = useState(true)
 
     const navigate = useNavigate()
+
     
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
         const typeRestParam = urlParams.get('typeRest');
         const locationsParam = urlParams.get('locations');
 
+        if(!typeRestParam) {
+            toast('Select the type of restaurant', {icon: '⚠️'});
+            return navigate('/collect-data')
+        }
+        if(!locationsParam) {
+            toast('Select atleast one location', {icon: '⚠️'});
+            return navigate('/collect-data')
+        }
+        
         const fetchData = async () => {
-            setLoading(true)
-
-            if (!typeRestParam || !locationsParam) {
-                navigate('/collect-data')
-            }
+            setLoading(true);
 
             const requestOptions = {
                 method: 'POST',
@@ -212,7 +220,7 @@ const ShowData = () => {
                     locations: locationsParam.split(" ")
                 }),
             };
-
+            
             try {
                 const response = await fetch(
                     "http://127.0.0.1:8000/api/v1/get-locations/",
@@ -220,7 +228,7 @@ const ShowData = () => {
                 );
                 
                 const data = await response.json();
-
+                
                 console.log(data)
                 
                 if (!response.ok) {
@@ -228,9 +236,9 @@ const ShowData = () => {
                     navigate('/collect-data')
                     return
                 }
-
+                
                 toast.success(data.message)
-
+                
                 setPlacesData(data.data)
                 
                 setLoading(false)
@@ -239,25 +247,28 @@ const ShowData = () => {
                 navigate('/collect-data')
             }
         };
-
+        
         fetchData();
     }, [navigate]);
-
+    
     if (loading) {
+        const loadingMessages = [
+            "Fetching insights based on your chosen Cuisine and Location",
+            "Collecting restaurants",
+            "Analyzing restaurant locations",
+            "Filtering out unnecessary restaurants",
+            "Selecting the best locations",
+            "Gathering local restaurant data",
+            "Scouring the neighbourhood",
+            "Calculating the ideal dining destinations",
+            "Exploring nearby dining options",
+        ]
+
         return (
-            <>
-                <div className="dataCollect">
-                    <div className="data__loading w-full md:w-3/4 lg:w-1/2 pt-36 pb-28">
-                        <p className='text-5xl text-center text-white'>Fetching insights based on your chosen Cusine and Location</p>
-                        <div className="loading-cube flex justify-center">
-                            <img className='w-1/2' title='loading' src={loadingCube} alt="Loading..." />
-                        </div>
-                    </div>
-                </div>
-            </>
+            <Loading messages={loadingMessages} />
         )
     }
-
+    
     return (
         <div className='mt-28'>
             <p className='text-4xl text-center'>

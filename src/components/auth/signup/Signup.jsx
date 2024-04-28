@@ -25,29 +25,12 @@ function Signup() {
         mobileNo: "",
         password: "",
         passwordConfirm: "",
-        image: ""
     });
 
     const [errorMsg, setErrorMsg] = useState("");
     const [submitButtonDisabled, setSubmitButtonDisabled] = useState(false);
 
     const { signUp, googleSignIn } = useUserAuth()
-
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        setValues(values => ({ ...values, image: file }));
-    };
-
-    const handleUpload = () => {
-        // Here, you can implement the logic to upload the image
-        // For simplicity, let's just log the file information
-        if (values.image) {
-            console.log("Selected Image:", values.image);
-            // You can perform additional tasks like uploading the image to a server here
-        } else {
-            console.log("No image selected");
-        }
-    };
 
     const handleGoogleSignIn = async (e) => {
         e.preventDefault()
@@ -83,29 +66,6 @@ function Signup() {
             setErrorMsg(removeFirebasePrefix(err.message))
             setSubmitButtonDisabled(false);
         }
-
-        // try {
-        //     const formData = new FormData();
-        //     for (const key in values) {
-        //         formData.append(key, values[key]);
-        //     }
-
-        //     const response = await fetch('http://localhost:5000/api/users/signup', {
-        //         method: 'POST',
-        //         body: formData,
-        //     });
-
-        //     if (response.ok) {
-        //         const data = await response.json();
-        //         console.log('Signup successful:', data);
-        //         // dispatch(setUserInfo(data))
-
-        //     } else {
-        //         console.error('Signup failed:', response.statusText);
-        //     }
-        // } catch (error) {
-        //     console.error('Error during signup:', error);
-        // }
     };
 
     return (
@@ -118,7 +78,6 @@ function Signup() {
                 <div className="auth-wrapper">
                     <div className="flex flex-wrap items-start">
                         <p className="heading">Welcome</p>
-                        <p className="font-thin text-gray-400">Register yourself as voter to cast votes to your preferred candidate</p>
                     </div>
 
                     <form onSubmit={handleSubmission} className="flex flex-col gap-3">
@@ -168,10 +127,6 @@ function Signup() {
                                 setValues((prev) => ({ ...prev, passwordConfirm: event.target.value }))
                             }
                         />
-
-                        <p className="text-sm mt-2">Upload a photo of you voters id so we can verify you later on</p>
-                        <input type="file" onChange={handleFileChange} />
-
 
                         <b className="error">{errorMsg}</b>
                         <button className="application-button auth-btn mt-1" onClick={e => handleSubmission(e)} disabled={submitButtonDisabled}>

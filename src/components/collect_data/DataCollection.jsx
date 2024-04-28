@@ -34,17 +34,17 @@ const DataCollection = (props) => {
         e.preventDefault()
 
         if(!typeRest) {
-            toast.error("Select a type of restaurant")
+            toast("Select a type of restaurant", {icon: '⚠️'})
             return
         }
 
         if(!budget) {
-            toast.error("Choose a budget")
+            toast("Choose a budget", {icon: '⚠️'})
             return
         }
 
         if(!selectedLocations || selectedLocations?.length === 0) {
-            toast.error("Select atleast one location")
+            toast("Select atleast one location", {icon: '⚠️'})
             return
         }
 

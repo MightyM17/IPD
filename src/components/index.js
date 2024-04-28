@@ -17,4 +17,4 @@ export { default as FAQ } from './faq/FAQ'
 
 export {default as DataCollection} from './collect_data/DataCollection'
 // export {default as ShowMap} from './collect_data/ShowMap'
-export {default as ShowData} from './collect_data/ShowData'
+export {default as ShowData} from './data_analysis/ShowData'
