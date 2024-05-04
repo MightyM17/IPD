@@ -1,9 +1,12 @@
 import { faInfoCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Tooltip } from "recharts"
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from 'recharts';
+import { useState } from "react";
 
 const ReviewAnalysis = (props) => {
     const { reviewAnalysis } = props;
+    const [selectedDay, setSelectedDay] = useState("Monday");
 
     if (!reviewAnalysis || !reviewAnalysis.length) {
         return (
@@ -12,6 +15,10 @@ const ReviewAnalysis = (props) => {
             </>
         )
     }
+
+    const handleDayChange = (event) => {
+    setSelectedDay(event.target.value);
+    };
 
     return (
         <div className="h-full px-2 flex flex-wrap justify-center overflow-y-scroll overflow-x-hidden">
@@ -24,6 +31,10 @@ const ReviewAnalysis = (props) => {
             </div>
             {
                 reviewAnalysis.map((location, idx) => {
+                    if(!!location.populartimes && (location.populartimes.length !== 0)) {
+                        console.log(location.populartimes)
+                        console.log("-------------------------")
+                    }
                     const scores = Object.entries(location.overall_scores)
                         .filter(([_, score]) => score !== 0)
                         .map(([quality, score]) => {
@@ -48,7 +59,31 @@ const ReviewAnalysis = (props) => {
                                     <Tooltip />
                                 </RadarChart>
                             </div>
-
+                            {
+                                (!!location.populartimes && (location.populartimes.length !== 0))
+                                ?
+                                <div>
+                                    <select value={selectedDay} onChange={handleDayChange}>
+                                    {location.populartimes.map((day, index) => (
+                                        <option key={index} value={day.name}>{day.name}</option>
+                                    ))}
+                                    </select>
+                                    {location.populartimes.filter(day => day.name === selectedDay).map((day, index) => (
+                                    <div key={index}>
+                                        <BarChart width={400} height={300} data={day.data.map((Popularity, index) => ({name: index, Popularity}))}>
+                                        <CartesianGrid strokeDasharray="3 3" />
+                                        <XAxis dataKey="name" />
+                                        <YAxis />
+                                        <Tooltip />
+                                        <Legend />
+                                        <Bar dataKey="Popularity" fill="#8884d8" />
+                                        </BarChart>
+                                    </div>
+                                    ))}
+                                </div>
+                                : <></>
+                            }
+                            
                             {
                                 (!!location.top_words && (location.top_words.length !== 0))
                                 ?
